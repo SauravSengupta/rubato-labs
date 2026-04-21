@@ -1,0 +1,221 @@
+---
+const projects = [
+  {
+    name: 'Paletto Studio',
+    url: 'https://palettostudio.com',
+    description: 'color tools for surface pattern designers',
+  },
+  {
+    name: 'beats.me',
+    url: 'https://play.sauravplayspiano.com',
+    description: 'browser-based step sequencer with generative arrangement and harmony',
+  },
+  {
+    name: 'Saurav Plays Piano',
+    url: 'https://sauravplayspiano.com',
+    description: 'ambient piano composer site',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Rubato Labs</title>
+    <meta
+      name="description"
+      content="An independent software studio operated by Saurav Sengupta."
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Rubato Labs</h1>
+        <p class="lede">An independent software studio operated by Saurav Sengupta.</p>
+      </header>
+
+      <section>
+        <h2>Projects</h2>
+        <ul class="projects">
+          {projects.map((p) => (
+            <li>
+              <a href={p.url}>{p.name}</a>
+              <span class="description">{p.description}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>About</h2>
+        <p>Saurav is a software engineer and ambient piano composer.</p>
+        <p class="links">
+          <a href="https://github.com/SauravSengupta">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/saurav-sengupta-8029851/">LinkedIn</a>
+        </p>
+      </section>
+
+      <footer>
+        <p><a href="mailto:hello@rubatolabs.com">hello@rubatolabs.com</a></p>
+        <p class="legal">&copy; 2026 Rubato Labs LLC</p>
+      </footer>
+    </main>
+
+    <style>
+      :root {
+        --bg: #fafaf9;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --rule: #e5e5e3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+          Ubuntu, Cantarell, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 36rem;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+      }
+
+      header {
+        margin-bottom: 4rem;
+      }
+
+      h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 2rem;
+        margin: 0 0 0.75rem;
+        letter-spacing: -0.01em;
+      }
+
+      .lede {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.0625rem;
+      }
+
+      section {
+        margin-bottom: 3rem;
+      }
+
+      h2 {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+
+      .projects {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .projects li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--rule);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 0.75rem;
+      }
+
+      .projects li:last-child {
+        border-bottom: none;
+      }
+
+      .description {
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+
+      a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule);
+        transition: border-color 0.15s ease;
+      }
+
+      a:hover {
+        border-bottom-color: var(--text);
+      }
+
+      .projects a {
+        border-bottom: none;
+      }
+
+      .projects a:hover {
+        opacity: 0.6;
+      }
+
+      p {
+        margin: 0 0 0.75rem;
+      }
+
+      .links {
+        margin-top: 0.5rem;
+      }
+
+      .links span {
+        color: var(--muted);
+        margin: 0 0.5rem;
+      }
+
+      footer {
+        margin-top: 5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--rule);
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      footer p {
+        margin: 0 0 0.25rem;
+      }
+
+      footer a {
+        color: var(--muted);
+      }
+
+      .legal {
+        font-size: 0.8125rem;
+      }
+
+      @media (max-width: 480px) {
+        main {
+          padding: 4rem 1.25rem 3rem;
+        }
+
+        h1 {
+          font-size: 1.75rem;
+        }
+      }
+    </style>
+  </body>
+</html>
